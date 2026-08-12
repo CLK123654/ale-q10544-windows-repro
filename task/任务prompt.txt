@@ -1,0 +1,9 @@
+你是收入看板的前端质量工程师，正在做筛选和导出功能的上线回归。运营人员会把带地区、套餐和时间范围的深链发给同事，产品团队需要确认没有数据时各图表给出准确反馈，数据团队还要核对下载文件的列顺序和数据值。
+
+输入数据包包含app/index.html和app/dashboard.js本地页面、fixtures/api_payloads.json看板数据、filter_scenarios.json筛选场景，以及starter/dashboard_filters.spec.ts起始测试。请完成Playwright测试，并把完成版本保存为output/tests/dashboard_filters.spec.ts。
+
+用本地HTTP服务打开页面，通过page.route按实际请求中的key返回api_payloads.json对应数据。逐个读取filter_scenarios.json中的场景，操作Chromium检查地区、套餐、时间范围、地址参数、筛选标签和实际请求key，把浏览器观察写入output/reports/filter_state_matrix.csv。
+
+summary、funnel或cohorts为空时，只在对应图表容器内记录页面显示的空态文案和Reset filters按钮，把结果写入output/reports/chart_empty_states.csv。从LATAM空态使用页面按钮清除筛选，确认地址回到/dashboard、筛选标签清空，并重新请求默认数据。
+
+在EU/pro/7d页面触发下载，读取dashboard_export.csv，核对列顺序和全部数据值，再生成output/reports/download_contract.csv。四份交付供运营、产品、前端和数据团队共同完成上线审阅。在input_data目录运行npm run process。

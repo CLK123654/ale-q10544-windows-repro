@@ -1,0 +1,8 @@
+1. 读取filter_scenarios.json与api_payloads.json，确认每个筛选场景引用的数据key存在。
+2. 用Node.js标准库启动本地HTTP服务，提供index.html与dashboard.js。
+3. 通过page.route拦截看板请求，按请求key返回对应JSON数据，未知key返回错误。
+4. 按场景打开深链，用getByTestId检查地区、套餐、时间范围和筛选标签，并记录实际请求key。
+5. 遍历summary、funnel和cohorts图表，只在输入数组为空时检查对应容器的status文案。
+6. 在LATAM空态点击Reset filters，等待默认请求，检查地址和筛选标签恢复。
+7. 在EU/pro/7d页面用waitForEvent捕获下载，解析dashboard_export.csv并核对列顺序与数据行。
+8. 根据浏览器观察生成筛选矩阵、空态报告和下载契约，保存完成测试供前端团队维护。
